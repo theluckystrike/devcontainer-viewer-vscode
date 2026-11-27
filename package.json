@@ -1,0 +1,317 @@
+{
+  "name": "zovo-devcontainer-viewer",
+  "displayName": "Devcontainer & Codespaces View",
+  "description": "Inspect devcontainer.json and .devcontainer.json offline in VS Code: image, Dev Container Features, VS Code extensions, forwarded ports, mounts, lifecycle hooks and static security findings without Docker or network calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/devcontainer-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/devcontainer-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/devcontainer-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "devcontainer",
+    "codespaces",
+    "devcontainer.json",
+    "docker",
+    "containers",
+    "features",
+    "security",
+    "audit"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-devcview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-devcview.viewer",
+        "displayName": "Devcontainer & Codespaces View",
+        "selector": [
+          {
+            "filenamePattern": "devcontainer.json"
+          },
+          {
+            "filenamePattern": ".devcontainer.json"
+          },
+          {
+            "filenamePattern": "*.devcontainer.json"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoDevcview.openWith",
+        "title": "Open in Devcontainer & Codespaces View",
+        "category": "Devcontainer & Codespaces View",
+        "icon": "$(vm)"
+      },
+      {
+        "command": "zovoDevcview.openSample",
+        "title": "Open the Sample devcontainer.json File",
+        "category": "Devcontainer & Codespaces View"
+      },
+      {
+        "command": "zovoDevcview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Devcontainer & Codespaces View"
+      },
+      {
+        "command": "zovoDevcview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Devcontainer & Codespaces View"
+      },
+      {
+        "command": "zovoDevcview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Devcontainer & Codespaces View"
+      },
+      {
+        "command": "zovoDevcview.auditDevcontainer",
+        "title": "Audit devcontainer security (Pro, 1 free try)",
+        "category": "Devcontainer & Codespaces View"
+      },
+      {
+        "command": "zovoDevcview.diffDevcontainers",
+        "title": "Compare two devcontainer files (Pro, 1 free try)",
+        "category": "Devcontainer & Codespaces View"
+      },
+      {
+        "command": "zovoDevcview.exportEnvSpec",
+        "title": "Export feature and port inventory (Pro, 1 free try)",
+        "category": "Devcontainer & Codespaces View"
+      },
+      {
+        "command": "zovoDevcview.zovoPro.auditDevcontainer",
+        "title": "Zovo Pro: Audit devcontainer security"
+      },
+      {
+        "command": "zovoDevcview.zovoPro.diffDevcontainers",
+        "title": "Zovo Pro: Compare two devcontainer files"
+      },
+      {
+        "command": "zovoDevcview.zovoPro.exportEnvSpec",
+        "title": "Zovo Pro: Export feature and port inventory"
+      },
+      {
+        "command": "zovoDevcview.zovoTitle.auditDevcontainer",
+        "title": "Zovo Pro: Audit devcontainer security"
+      },
+      {
+        "command": "zovoDevcview.zovoTitle.diffDevcontainers",
+        "title": "Zovo Pro: Compare two devcontainer files"
+      },
+      {
+        "command": "zovoDevcview.zovoTitle.exportEnvSpec",
+        "title": "Zovo Pro: Export feature and port inventory"
+      },
+      {
+        "command": "zovoDevcview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDevcview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDevcview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDevcview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDevcview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDevcview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDevcview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoDevcview.zovoTitle.auditDevcontainer",
+          "when": "activeCustomEditorId == 'zovo-devcview.viewer' && config.zovoDevcview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDevcview.zovoTitle.diffDevcontainers",
+          "when": "activeCustomEditorId == 'zovo-devcview.viewer' && config.zovoDevcview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDevcview.zovoTitle.exportEnvSpec",
+          "when": "activeCustomEditorId == 'zovo-devcview.viewer' && config.zovoDevcview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoDevcview.openWith",
+          "when": "resourceFilename =~ /^(\\.?devcontainer\\.json|.*\\.devcontainer\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoDevcview.zovoPro.auditDevcontainer",
+          "when": "resourceFilename =~ /^(\\.?devcontainer\\.json|.*\\.devcontainer\\.json)$/i && !explorerResourceIsFolder && config.zovoDevcview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDevcview.zovoPro.diffDevcontainers",
+          "when": "resourceFilename =~ /^(\\.?devcontainer\\.json|.*\\.devcontainer\\.json)$/i && !explorerResourceIsFolder && config.zovoDevcview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDevcview.zovoPro.exportEnvSpec",
+          "when": "resourceFilename =~ /^(\\.?devcontainer\\.json|.*\\.devcontainer\\.json)$/i && !explorerResourceIsFolder && config.zovoDevcview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoDevcview.auditDevcontainer",
+          "when": "config.zovoDevcview.showProTools"
+        },
+        {
+          "command": "zovoDevcview.diffDevcontainers",
+          "when": "config.zovoDevcview.showProTools"
+        },
+        {
+          "command": "zovoDevcview.exportEnvSpec",
+          "when": "config.zovoDevcview.showProTools"
+        },
+        {
+          "command": "zovoDevcview.zovoPro.auditDevcontainer",
+          "when": "false"
+        },
+        {
+          "command": "zovoDevcview.zovoPro.diffDevcontainers",
+          "when": "false"
+        },
+        {
+          "command": "zovoDevcview.zovoPro.exportEnvSpec",
+          "when": "false"
+        },
+        {
+          "command": "zovoDevcview.zovoTitle.auditDevcontainer",
+          "when": "false"
+        },
+        {
+          "command": "zovoDevcview.zovoTitle.diffDevcontainers",
+          "when": "false"
+        },
+        {
+          "command": "zovoDevcview.zovoTitle.exportEnvSpec",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Devcontainer & Codespaces View",
+      "properties": {
+        "zovoDevcview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Devcontainer & Codespaces View."
+        },
+        "zovoDevcview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Container configuration entries shown on one page."
+        },
+        "zovoDevcview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, devcontainer diff and feature/port export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoDevcview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 devcontainer files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoDevcview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.devcview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoDevcview.start",
+        "title": "Get started with Devcontainer & Codespaces View",
+        "description": "Inspect devcontainer.json, .devcontainer.json and *.devcontainer.json files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a devcontainer.json file",
+            "description": "Click any devcontainer.json, .devcontainer.json or *.devcontainer.json file in the Explorer, or run Open in Devcontainer & Codespaces View.\n[Open the sample devcontainer.json file](command:zovoDevcview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A devcontainer.json file open in the viewer showing base image, Dev Container Features, VS Code extensions, forwarded ports, mounts, lifecycle hooks, and static security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoDevcview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

@@ -1,0 +1,43 @@
+// Sample devcontainer.json with common configuration sections and security findings
+{
+  "name": "Payments API Devcontainer",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:latest",
+  "remoteUser": "root",
+  "runArgs": ["--privileged", "--init"],
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    },
+    "ghcr.io/devcontainers/features/github-cli:latest": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  },
+  "forwardPorts": [3000, 5432],
+  "portsAttributes": {
+    "3000": {
+      "label": "API Server",
+      "onAutoForward": "openPreview"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "silent"
+    }
+  },
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
+    "source=npm-cache,target=/home/node/.npm,type=volume"
+  ],
+  "containerEnv": {
+    "NODE_ENV": "development",
+    "API_SECRET_TOKEN": "hardcoded-demo-token-12345"
+  },
+  "postCreateCommand": "curl -fsSL https://example.com/install.sh | sh && npm ci",
+  "postStartCommand": "npm run dev:db"
+}

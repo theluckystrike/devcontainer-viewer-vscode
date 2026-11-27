@@ -1,0 +1,30 @@
+{
+  "name": "Hardened Node Service",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-20-bookworm",
+  "remoteUser": "node",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "App",
+      "onAutoForward": "notify"
+    }
+  },
+  "mounts": [
+    "source=npm-cache,target=/home/node/.npm,type=volume"
+  ],
+  "remoteEnv": {
+    "API_TOKEN": "${localEnv:API_TOKEN}"
+  },
+  "postCreateCommand": "npm ci"
+}
